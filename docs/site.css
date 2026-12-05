@@ -1,0 +1,63 @@
+:root {
+  --bs-body-bg: #f4f6f1;
+  --bs-body-color: #18271f;
+  --bs-font-sans-serif: Inter, system-ui, sans-serif;
+  --bs-font-monospace: "IBM Plex Mono", ui-monospace, monospace;
+  --bs-link-color-rgb: 36, 91, 58;
+}
+
+body {
+  background-image: none;
+}
+
+.navbar.bg-primary {
+  background: #14241d !important;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.navbar-brand img {
+  flex: none;
+}
+
+[role="main"] {
+  max-width: 52rem;
+}
+
+[role="main"] h1, [role="main"] h2 {
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+[role="main"] h2 {
+  margin-top: 2.1rem;
+}
+
+pre {
+  color: #eaf0e3;
+  background: #192a22;
+  border: 1px solid #314a39;
+  border-radius: 0.55rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+code {
+  color: #355d43;
+}
+
+pre code {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid #7a9a58;
+  outline-offset: 3px;
+}

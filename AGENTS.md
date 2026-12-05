@@ -7,7 +7,8 @@ Read the [engineering plan](docs/PLAN.md) and the affected contract before editi
 | `cmd/terrabpf/`, `internal/rules/`, `examples/` | CLI and rules grammar in `docs/rules.md` | `go vet ./...`, `go test ./...`, and `go run ./cmd/terrabpf plan --json examples/lab.terra` |
 | `internal/abi/`, `bpf/`, `tests/packet_test.c` | ABI layout, bounded frame handling, rule order | `make all test` and the Linux XDP integration test |
 | `internal/driver/`, `tests/linux.sh` | Kernel ownership, atomic publication, recovery | `make all` and `sudo bash tests/linux.sh` |
-| `.github/workflows/`, `Makefile`, docs | Reproducible commands and an accurate support contract | Run the affected commands or record the unavailable prerequisite |
+| `wiki/`, `docs/`, `assets/brand/`, `mkdocs.yml`, `tools/docs.py` | Repository docs, GitHub Wiki, and Pages share the same operator guides | `python3 tools/docs.py check`, export Wiki and Pages, and run `python3 -m mkdocs build --strict` |
+| `.github/workflows/`, `Makefile`, `tools/package-release.sh` | Reproducible commands and an accurate support contract | Run the affected commands and lint the workflows, or record the unavailable prerequisite |
 
 Treat Go layout and C layout as one interface. For any change to match semantics, include a regression fixture. For kernel changes, review the verified program separately from the host C tests. For lifecycle changes, verify the old policy stays attached across a rejected replacement.
 

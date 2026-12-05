@@ -1,0 +1,48 @@
+site_name: Terrabpf
+site_description: "An open-source Linux XDP firewall with nftables-style rules, per-rule counters, and atomic policy reloads."
+site_url: https://najuaircrack.github.io/terrabpf/
+repo_name: najuaircrack/terrabpf
+repo_url: https://github.com/najuaircrack/terrabpf
+edit_uri: ''
+docs_dir: build/pages-source
+site_dir: build/site
+
+theme:
+  name: mkdocs
+  custom_dir: docs/theme
+  highlightjs: false
+
+extra_css:
+  - assets/site.css
+
+extra:
+  descriptions:
+    Quickstart.md: "Validate an nftables-style policy offline, run the Linux XDP lab, and attach Terrabpf to a test interface."
+    Installation.md: "Install Terrabpf on Linux amd64 or arm64 from source or a verified release archive."
+    Rule-Language.md: "Write nftables-style XDP rules with typed sets, IPv4 and IPv6 prefixes, port ranges, and ICMP filters."
+    CLI-Reference.md: "Terrabpf CLI commands, JSON output, attachment modes, and generation guards."
+    Operations.md: "Inspect counters, reload policies atomically, restore a saved ruleset, and operate across network namespaces."
+    Troubleshooting.md: "Diagnose bpffs mounts, bpftool and verifier errors, XDP mode conflicts, and packet counters."
+    Compatibility.md: "Tested Linux kernel, amd64 and arm64, driver and generic XDP, and Terrabpf policy limits."
+    Architecture.md: "How Terrabpf compiles nftables-style rules and publishes snapshots to a pinned eBPF XDP program."
+    Development.md: "Terrabpf source layout and commands for checking the Go CLI, eBPF program, and Linux network integration."
+
+nav:
+  - Home: index.md
+  - Quickstart: Quickstart.md
+  - Install: Installation.md
+  - Rules: Rule-Language.md
+  - CLI: CLI-Reference.md
+  - Operate:
+      - Operations: Operations.md
+      - Troubleshooting: Troubleshooting.md
+      - Compatibility: Compatibility.md
+  - Contribute:
+      - Architecture: Architecture.md
+      - Development: Development.md
+
+markdown_extensions:
+  - fenced_code
+  - tables
+  - toc:
+      permalink: true

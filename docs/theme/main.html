@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+<title>{% if page and not page.is_homepage %}{{ page.title }} | Terrabpf{% else %}Terrabpf — Linux XDP firewall{% endif %}</title>
+{% endblock %}
+
+{% block site_name %}
+<a class="navbar-brand" href="{{ nav.homepage.url | url }}">
+  <img src="{{ 'assets/mark.svg' | url }}" width="26" height="26" alt="">
+  {{ config.site_name }}
+</a>
+{% endblock %}
+
+{% block extrahead %}
+{% set full_title = page.title ~ " | Terrabpf" if page and not page.is_homepage else "Terrabpf — Linux XDP firewall" %}
+{% set description = config.extra.descriptions.get(page.file.src_uri, config.site_description) if page else config.site_description %}
+{% if page and not page.is_homepage %}<meta name="description" content="{{ description }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.site_name }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+<meta property="og:image" content="{{ config.site_url }}assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Terrabpf — Linux XDP firewall with nftables-style rules">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ full_title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ config.site_url }}assets/social-preview.png">
+<link rel="icon" type="image/svg+xml" href="{{ 'assets/mark.svg' | url }}">
+{% endblock %}
