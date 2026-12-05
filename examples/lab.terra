@@ -1,0 +1,17 @@
+# A lab policy. Replace documentation prefixes with addresses you operate.
+table netdev edge {
+    set blocked_sources {
+        type ipv4_addr;
+        elements = { 198.51.100.0/24, 203.0.113.27 };
+    }
+
+    chain ingress {
+        type filter hook ingress priority 0;
+        policy accept;
+        malformed drop;
+
+        name blocked-v4 ip saddr @blocked_sources counter drop;
+        name lab-udp ip6 saddr 2001:db8:42::/48 udp dport { 1900, 5353 } counter drop;
+        name neighbor-discovery icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter accept;
+    }
+}

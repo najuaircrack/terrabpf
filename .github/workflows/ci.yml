@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go run ./cmd/terrabpf plan --json examples/lab.terra
+
+  linux-xdp:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install Linux build and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang gcc make iproute2 iputils-ping jq linux-tools-generic
+          for tool in /usr/lib/linux-tools/*/bpftool; do
+            if [ -x "$tool" ]; then
+              sudo install -m 0755 "$tool" /usr/local/sbin/bpftool
+              break
+            fi
+          done
+          sudo bpftool version
+      - name: Build and validate
+        run: make CLANG=/usr/bin/clang all test
+      - name: Verify and attach on Linux
+        run: sudo bash tests/linux.sh
